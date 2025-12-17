@@ -1,9 +1,8 @@
 import type { Link } from '@repo/api';
-import { Button } from '@repo/ui/button';
 import { GoogleAuth } from '@repo/google-client';
 import Image, { type ImageProps } from 'next/image';
 
-import styles from './page.module.css';
+import { Button } from '../components/button';
 
 type Props = Omit<ImageProps, 'src'> & {
   srcLight: string;
@@ -11,12 +10,12 @@ type Props = Omit<ImageProps, 'src'> & {
 };
 
 const ThemeImage = (props: Props) => {
-  const { srcLight, srcDark, ...rest } = props;
+  const { srcLight, srcDark, className = '', ...rest } = props;
 
   return (
     <>
-      <Image {...rest} src={srcLight} className="imgLight" />
-      <Image {...rest} src={srcDark} className="imgDark" />
+      <Image {...rest} src={srcLight} className={`imgLight ${className}`} />
+      <Image {...rest} src={srcDark} className={`imgDark ${className}`} />
     </>
   );
 };
@@ -50,32 +49,32 @@ export default async function Home() {
   });
 
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
+    <div className="grid min-h-screen grid-rows-[20px_1fr_20px] items-center justify-items-center gap-16 px-8 py-20 md:px-20">
+      <main className="row-start-2 flex flex-col items-center gap-8 font-mono text-sm leading-6 tracking-[-0.01em] md:items-start">
         <ThemeImage
-          className={styles.logo}
+          className="h-[38px] w-[180px]"
           srcLight="turborepo-dark.svg"
           srcDark="turborepo-light.svg"
           alt="Turborepo logo"
           width={180}
           height={38}
         />
-        <ol>
+        <ol className="list-inside list-decimal space-y-2 text-center md:text-left">
           <li>
-            Get started by editing <code>apps/web/app/page.tsx</code>
+            Get started by editing <code>microservices/dashboard/app/page.tsx</code>
           </li>
           <li>Save and see your changes instantly.</li>
         </ol>
 
-        <div className={styles.ctas}>
+        <div className="flex flex-wrap justify-center gap-4 md:justify-start">
           <a
-            className={styles.primary}
+            className="flex h-12 items-center justify-center gap-2 rounded-full border border-transparent bg-[var(--foreground)] px-5 font-sans text-base font-medium text-[var(--background)] transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc]"
             href={googleAuthenticationUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
             <Image
-              className={styles.logo}
+              className="h-5 w-5"
               src="/vercel.svg"
               alt="Vercel logomark"
               width={20}
@@ -85,12 +84,15 @@ export default async function Home() {
           </a>
         </div>
 
-        <Button appName="web" className={styles.secondary}>
+        <Button
+          appName="web"
+          className="flex h-12 min-w-[180px] items-center justify-center rounded-full border border-[rgba(0,0,0,0.08)] px-5 font-sans text-base font-medium transition-colors hover:bg-[#f2f2f2] dark:border-[rgba(255,255,255,0.145)] dark:hover:bg-[#1a1a1a]"
+        >
           Open alert
         </Button>
 
         {links.length > 0 ? (
-          <div className={styles.ctas}>
+          <div className="flex flex-wrap justify-center gap-4 md:justify-start">
             {links.map((link) => (
               <a
                 key={link.id}
@@ -98,25 +100,26 @@ export default async function Home() {
                 target="_blank"
                 rel="noopener noreferrer"
                 title={link.description}
-                className={styles.secondary}
+                className="flex h-12 min-w-[180px] items-center justify-center rounded-full border border-[rgba(0,0,0,0.08)] px-5 font-sans text-base font-medium transition-colors hover:bg-[#f2f2f2] dark:border-[rgba(255,255,255,0.145)] dark:hover:bg-[#1a1a1a]"
               >
                 {link.title}
               </a>
             ))}
           </div>
         ) : (
-          <div style={{ color: '#666' }}>
+          <div className="text-gray-600 dark:text-gray-400">
             No links available. Make sure the NestJS API is running on port
             3000.
           </div>
         )}
       </main>
 
-      <footer className={styles.footer}>
+      <footer className="row-start-3 flex flex-wrap items-center justify-center gap-6 font-sans">
         <a
           href="https://vercel.com/templates?search=turborepo&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
           target="_blank"
           rel="noopener noreferrer"
+          className="flex items-center gap-2 transition hover:underline hover:underline-offset-4"
         >
           <Image
             aria-hidden
@@ -131,6 +134,7 @@ export default async function Home() {
           href="https://turborepo.com?utm_source=create-turbo"
           target="_blank"
           rel="noopener noreferrer"
+          className="flex items-center gap-2 transition hover:underline hover:underline-offset-4"
         >
           <Image
             aria-hidden
