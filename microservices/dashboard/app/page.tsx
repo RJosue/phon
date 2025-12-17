@@ -1,5 +1,6 @@
 import type { Link } from '@repo/api';
 import { Button } from '@repo/ui/button';
+import { GoogleAuth } from '@repo/google-client';
 import Image, { type ImageProps } from 'next/image';
 
 import styles from './page.module.css';
@@ -40,6 +41,14 @@ async function getLinks(): Promise<Link[]> {
 export default async function Home() {
   const links = await getLinks();
 
+  const googleAuthenticationUrl = GoogleAuth.getStaticAuthenticationURL({
+    clientId: process.env['CLIENT_ID'] as string,
+    clientSecret: process.env['CLIENT_SECRET'] as string,
+    redirectUri: process.env['REDIRECT_URI'] as string,
+    scope:
+      'openid  https://www.googleapis.com/auth/userinfo.email  https://www.googleapis.com/auth/userinfo.profile  https://www.googleapis.com/auth/calendar',
+  });
+
   return (
     <div className={styles.page}>
       <main className={styles.main}>
@@ -50,7 +59,6 @@ export default async function Home() {
           alt="Turborepo logo"
           width={180}
           height={38}
-          priority
         />
         <ol>
           <li>
@@ -62,7 +70,7 @@ export default async function Home() {
         <div className={styles.ctas}>
           <a
             className={styles.primary}
-            href="https://vercel.com/new/clone?demo-description=Learn+to+implement+a+monorepo+with+a+two+Next.js+sites+that+has+installed+three+local+packages.&demo-image=%2F%2Fimages.ctfassets.net%2Fe5382hct74si%2F4K8ZISWAzJ8X1504ca0zmC%2F0b21a1c6246add355e55816278ef54bc%2FBasic.png&demo-title=Monorepo+with+Turborepo&demo-url=https%3A%2F%2Fexamples-basic-web.vercel.sh%2F&from=templates&project-name=Monorepo+with+Turborepo&repository-name=monorepo-turborepo&repository-url=https%3A%2F%2Fgithub.com%2Fvercel%2Fturborepo%2Ftree%2Fmain%2Fexamples%2Fbasic&root-directory=apps%2Fdocs&skippable-integrations=1&teamSlug=vercel&utm_source=create-turbo"
+            href={googleAuthenticationUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -73,15 +81,7 @@ export default async function Home() {
               width={20}
               height={20}
             />
-            Deploy now
-          </a>
-          <a
-            href="https://turborepo.com/docs?utm_source"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
+            Sign up with google
           </a>
         </div>
 

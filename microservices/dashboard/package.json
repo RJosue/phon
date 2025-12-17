@@ -1,5 +1,5 @@
 {
-  "name": "web",
+  "name": "dashboard",
   "version": "0.1.0",
   "type": "module",
   "private": true,
@@ -11,7 +11,13 @@
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
+    "@repo/google-client": "workspace:*",
     "@repo/ui": "workspace:*",
+    "@repo/core": "workspace:*",
+    "apollo": "link:microservices/apollo",
+    "axios": "^1.13.2",
+    "google-auth-library": "^10.5.0",
+    "googleapis-common": "^8.0.1",
     "next": "16.0.10",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
